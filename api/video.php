@@ -14,8 +14,12 @@ if (empty($vId)) {
     exit;
 }
 
-// The target Koyeb API URL
+// The target Koyeb API URL - Passing token in Query String too
 $targetUrl = "https://open-mora-natking151-ea9216fb.koyeb.app/appx/videos/" . $vId . "?apiBase=" . urlencode($apiBase) . "&course_id=" . urlencode($course_id) . "&refresh=" . $refresh;
+
+if (!empty($token)) {
+    $targetUrl .= "&token=" . urlencode($token);
+}
 
 // Initialize CURL
 $ch = curl_init();
@@ -26,7 +30,7 @@ curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 curl_setopt($ch, CURLOPT_TIMEOUT, 30);
 curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
 
-// Forward the Authorization Token if present
+// Forward the Authorization Token in Header as well
 if (!empty($token)) {
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         "Authorization: " . $token
