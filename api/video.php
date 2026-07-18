@@ -7,6 +7,7 @@ $vId = isset($_GET['vId']) ? $_GET['vId'] : '';
 $apiBase = isset($_GET['apiBase']) ? $_GET['apiBase'] : '';
 $course_id = isset($_GET['course_id']) ? $_GET['course_id'] : '';
 $refresh = isset($_GET['refresh']) ? $_GET['refresh'] : 'true';
+$token = isset($_GET['token']) ? $_GET['token'] : '';
 
 if (empty($vId)) {
     echo json_encode(["status" => 400, "message" => "Video ID is required"]);
@@ -24,6 +25,13 @@ curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 curl_setopt($ch, CURLOPT_TIMEOUT, 30);
 curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
+
+// Forward the Authorization Token if present
+if (!empty($token)) {
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        "Authorization: " . $token
+    ]);
+}
 
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
